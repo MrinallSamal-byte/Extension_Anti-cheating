@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extension Architecture Diagram</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      text-align: center;
+      color: #667eea;
+      margin-bottom: 40px;
+    }
+
+    .diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .component {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+      position: relative;
+    }
+
+    .component h2 {
+      margin: 0 0 15px 0;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .component ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+
+    .component li {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    .file-name {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    .arrow {
+      text-align: center;
+      font-size: 40px;
+      color: #667eea;
+      margin: -15px 0;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .feature-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid #667eea;
+    }
+
+    .feature-card h3 {
+      color: #667eea;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow-diagram {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 15px;
+      margin: 30px 0;
+    }
+
+    .flow-step {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 15px 0;
+      border-left: 5px solid #667eea;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .flow-step strong {
+      color: #667eea;
+      font-size: 18px;
+    }
+
+    .code-block {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      margin: 20px 0;
+    }
+
+    .code-block .keyword { color: #569cd6; }
+    .code-block .string { color: #ce9178; }
+    .code-block .comment { color: #6a9955; }
+    .code-block .function { color: #dcdcaa; }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 12px;
+      min-width: 150px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .stat-card .number {
+      font-size: 48px;
+      font-weight: bold;
+      display: block;
+    }
+
+    .stat-card .label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔒 Exam Lockdown Extension - Architecture</h1>
+
+    <div class="stats">
+      <div class="stat-card">
+        <span class="number">5</span>
+        <span class="label">Core Files</span>
+      </div>
+      <div class="stat-card">
+        <span class="number">11+</span>
+        <span class="label">Blocked Shortcuts</span>
+      </div>
+      <div class="stat-card">
+        <span class="number">4</span>
+        <span class="label">Violation Types</span>
+      </div>
+      <div class="stat-card">
+        <span class="number">1500+</span>
+        <span class="label">Lines of Code</span>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <div class="component">
+        <h2>
+          <span>🎨</span>
+          User Interface Layer
+          <span class="file-name">popup.html + popup.js</span>
+        </h2>
+        <ul>
+          <li>Beautiful gradient design with glass morphism</li>
+          <li>Timer input (1-300 minutes)</li>
+          <li>Start/Stop controls with visual feedback</li>
+          <li>Real-time countdown display (HH:MM:SS)</li>
+          <li>Status indicators and notifications</li>
+        </ul>
+      </div>
+
+      <div class="arrow">↓ Messages ↓</div>
+
+      <div class="component">
+        <h2>
+          <span>⚙️</span>
+          Content Script Layer
+          <span class="file-name">content.js</span>
+        </h2>
+        <ul>
+          <li><strong>Fullscreen Management:</strong> Enter/exit/monitor fullscreen state</li>
+          <li><strong>Keyboard Blocking:</strong> Intercept and block 11+ shortcuts</li>
+          <li><strong>Violation Detection:</strong> Tab switch, focus loss, exit attempts</li>
+          <li><strong>Warning System:</strong> Red overlay + countdown + violation counter</li>
+          <li><strong>Sound Generation:</strong> Web Audio API with pulsing effect</li>
+          <li><strong>Event Logging:</strong> All actions stored in local storage</li>
+        </ul>
+      </div>
+
+      <div class="arrow">↓ Messages ↓</div>
+
+      <div class="component">
+        <h2>
+          <span>🔄</span>
+          Background Service Layer
+          <span class="file-name">background.js</span>
+        </h2>
+        <ul>
+          <li><strong>Tab Monitoring:</strong> Detect tab switching attempts</li>
+          <li><strong>Window Focus:</strong> Track window focus changes</li>
+          <li><strong>Auto Refocus:</strong> Force focus back to exam tab</li>
+          <li><strong>Cross-context Logging:</strong> Aggregate events from all contexts</li>
+          <li><strong>Tab Closure Detection:</strong> Log abnormal exits</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 60px; color: #667eea;">📋 Execution Flow</h2>
+    <div class="flow-diagram">
+      <div class="flow-step">
+        <strong>Step 1:</strong> User opens exam page and clicks extension icon
+      </div>
+      <div class="flow-step">
+        <strong>Step 2:</strong> User sets duration and clicks "Start Exam Mode"
+      </div>
+      <div class="flow-step">
+        <strong>Step 3:</strong> Popup sends message to content script with duration
+      </div>
+      <div class="flow-step">
+        <strong>Step 4:</strong> Content script enters fullscreen and starts monitoring
+      </div>
+      <div class="flow-step">
+        <strong>Step 5:</strong> Background service begins tab/window monitoring
+      </div>
+      <div class="flow-step">
+        <strong>Step 6:</strong> Timer counts down, monitoring remains active
+      </div>
+      <div class="flow-step">
+        <strong>Step 7:</strong> On violation → Show warning + Play sound + Log event
+      </div>
+      <div class="flow-step">
+        <strong>Step 8:</strong> Timer expires → Exit fullscreen + Show success
+      </div>
+    </div>
+
+    <h2 style="margin-top: 60px; color: #667eea;">✨ Key Features</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>🔒 Fullscreen Lock</h3>
+        <p>Automatically enters and maintains fullscreen mode. Any exit attempt triggers immediate re-entry.</p>
+      </div>
+      <div class="feature-card">
+        <h3>⌨️ Keyboard Blocking</h3>
+        <p>Blocks F11, Escape, Ctrl+T, Ctrl+W, Ctrl+Tab, and 6+ more shortcuts that could disrupt the exam.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🚨 Warning System</h3>
+        <p>Full-screen red overlay with 10-second countdown and violation counter on every violation attempt.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🔊 Sound Alerts</h3>
+        <p>Pulsing beep sound (800Hz sine wave) plays for 10 seconds on each violation using Web Audio API.</p>
+      </div>
+      <div class="feature-card">
+        <h3>⏱️ Smart Timer</h3>
+        <p>Customizable duration, real-time countdown, automatic end with notifications and emergency stop.</p>
+      </div>
+      <div class="feature-card">
+        <h3>📊 Comprehensive Logging</h3>
+        <p>All events logged locally with timestamps, URLs, and violation types for transparency.</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 60px; color: #667eea;">💻 Code Example</h2>
+    <div class="code-block">
+<span class="comment">// Enter fullscreen and start monitoring</span>
+<span class="keyword">function</span> <span class="function">startExamMode</span>(durationSeconds) {
+  examActive = <span class="keyword">true</span>;
+  examEndTime = Date.<span class="function">now</span>() + (durationSeconds * <span class="string">1000</span>);
+  
+  <span class="comment">// Enter fullscreen</span>
+  document.documentElement.<span class="function">requestFullscreen</span>();
+  
+  <span class="comment">// Start monitoring</span>
+  document.<span class="function">addEventListener</span>(<span class="string">'keydown'</span>, blockKeyboardShortcuts);
+  document.<span class="function">addEventListener</span>(<span class="string">'fullscreenchange'</span>, handleFullscreenChange);
+  document.<span class="function">addEventListener</span>(<span class="string">'visibilitychange'</span>, handleVisibilityChange);
+  
+  <span class="comment">// Set timer</span>
+  <span class="function">setTimeout</span>(() => {
+    <span class="keyword">if</span> (examActive) <span class="function">endExam</span>();
+  }, durationSeconds * <span class="string">1000</span>);
+}
+
+<span class="comment">// Handle violations</span>
+<span class="keyword">function</span> <span class="function">handleViolation</span>(type) {
+  violationCount++;
+  <span class="function">showWarningOverlay</span>(type);
+  <span class="function">playBeepSound</span>(<span class="string">10000</span>);
+  <span class="function">logEvent</span>(<span class="string">'violation_detected'</span>, { type, count: violationCount });
+}
+    </div>
+
+    <h2 style="margin-top: 60px; color: #667eea;">🎯 Violation Types Detected</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>1️⃣ Fullscreen Exit</h3>
+        <p>User presses F11, Escape, or attempts to exit fullscreen mode</p>
+      </div>
+      <div class="feature-card">
+        <h3>2️⃣ Keyboard Shortcut</h3>
+        <p>User attempts blocked shortcuts like Ctrl+T, Ctrl+W, or Ctrl+Tab</p>
+      </div>
+      <div class="feature-card">
+        <h3>3️⃣ Tab Switch</h3>
+        <p>User tries to switch to another tab (detected via visibility API)</p>
+      </div>
+      <div class="feature-card">
+        <h3>4️⃣ Window Focus Loss</h3>
+        <p>Browser window loses focus (Alt+Tab or clicking outside)</p>
+      </div>
+    </div>
+
+    <div style="background: #f0f8ff; padding: 30px; border-radius: 15px; margin-top: 40px; border: 2px solid #667eea;">
+      <h2 style="color: #667eea; margin-top: 0;">📚 Documentation Files</h2>
+      <ul style="line-height: 2; font-size: 16px;">
+        <li><strong>README.md</strong> - Complete feature documentation (2000+ words)</li>
+        <li><strong>INSTALLATION.md</strong> - Quick installation guide (5 minutes)</li>
+        <li><strong>TESTING.md</strong> - Comprehensive testing checklist (50+ tests)</li>
+        <li><strong>SUMMARY.md</strong> - Complete project overview and architecture</li>
+        <li><strong>architecture.html</strong> - This visual diagram (you are here!)</li>
+      </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 60px; padding: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px;">
+      <h2 style="margin-top: 0;">🎉 Ready to Use!</h2>
+      <p style="font-size: 18px; margin: 20px 0;">
+        Your extension is complete with all features implemented and documented.
+      </p>
+      <p style="font-size: 16px; opacity: 0.9;">
+        Follow <strong>INSTALLATION.md</strong> to get started in 5 minutes!
+      </p>
+      <p style="font-size: 24px; margin-top: 30px;">
+        Good luck with your exams! 🎓🚀
+      </p>
+    </div>
+  </div>
+</body>
+</html>

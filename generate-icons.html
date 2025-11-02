@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Icon Generator</title>
+</head>
+<body>
+  <canvas id="canvas16" width="16" height="16"></canvas>
+  <canvas id="canvas48" width="48" height="48"></canvas>
+  <canvas id="canvas128" width="128" height="128"></canvas>
+  
+  <script>
+    // Generate simple lock icons
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      
+      // Background
+      ctx.fillStyle = '#667eea';
+      ctx.fillRect(0, 0, size, size);
+      
+      // Lock body
+      ctx.fillStyle = '#ffffff';
+      const bodyWidth = size * 0.5;
+      const bodyHeight = size * 0.4;
+      const bodyX = (size - bodyWidth) / 2;
+      const bodyY = size * 0.5;
+      ctx.fillRect(bodyX, bodyY, bodyWidth, bodyHeight);
+      
+      // Lock shackle
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = size * 0.1;
+      ctx.beginPath();
+      ctx.arc(size / 2, bodyY, bodyWidth / 3, Math.PI, 0, true);
+      ctx.stroke();
+      
+      // Keyhole
+      ctx.fillStyle = '#667eea';
+      ctx.beginPath();
+      ctx.arc(size / 2, bodyY + bodyHeight * 0.35, size * 0.08, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(size / 2 - size * 0.03, bodyY + bodyHeight * 0.35, size * 0.06, bodyHeight * 0.25);
+    }
+    
+    drawIcon(document.getElementById('canvas16'));
+    drawIcon(document.getElementById('canvas48'));
+    drawIcon(document.getElementById('canvas128'));
+    
+    console.log('Icons generated. Right-click each canvas and save as PNG.');
+  </script>
+</body>
+</html>
