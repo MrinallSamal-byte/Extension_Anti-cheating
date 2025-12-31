@@ -14,3 +14,4 @@
 - 2026-02-09: Logged a couple of edge cases to think about before touching the main flow.
 - 2026-02-18: Did a quick read-through of the main entry points for context.
 - 2026-12-31: updated the notes so next year starts with clear context.
+- 2025-12-31: Read up on a small issue I hit earlier and noted the likely fix path.
