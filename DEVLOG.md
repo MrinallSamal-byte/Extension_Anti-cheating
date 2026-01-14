@@ -4,3 +4,4 @@
 - 2025-12-30: Checked the build steps locally; everything behaved as expected.
 - 2026-01-03: Noted a couple of comments that could be worded better later.
 - 2026-01-12: Checked the notes against the current state of the repo.
+- 2026-01-14: Light session: read through the code paths I touched last time.
