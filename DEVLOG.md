@@ -8,3 +8,4 @@
 - 2026-01-16: Light docs review: the wording in the intro could be tightened a little.
 - 2026-01-17: Wrote down one open question about configuration defaults.
 - 2026-01-21: Reviewed my todo list for this project and trimmed it down to the essentials.
+- 2026-01-24: Took a moment to plan the next small improvement instead of rushing in.
