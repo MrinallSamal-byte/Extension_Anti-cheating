@@ -16,3 +16,4 @@
 - 2026-12-31: updated the notes so next year starts with clear context.
 - 2025-12-31: Read up on a small issue I hit earlier and noted the likely fix path.
 - 2026-01-21: Small notes pass: jotted down a couple of spots where the docs could be clearer.
+- 2026-01-30: Reviewed the file names and confirmed they still describe their contents well.
