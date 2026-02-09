@@ -11,3 +11,4 @@
 - 2026-01-24: Took a moment to plan the next small improvement instead of rushing in.
 - 2026-01-31: Left a reminder to expand the examples section when there is a quiet moment.
 - 2026-02-03: Jotted down two follow-up questions about the current structure.
+- 2026-02-09: Logged a couple of edge cases to think about before touching the main flow.
