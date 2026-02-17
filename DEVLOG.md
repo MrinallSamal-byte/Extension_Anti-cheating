@@ -17,3 +17,4 @@
 - 2025-12-31: Read up on a small issue I hit earlier and noted the likely fix path.
 - 2026-01-21: Small notes pass: jotted down a couple of spots where the docs could be clearer.
 - 2026-01-30: Reviewed the file names and confirmed they still describe their contents well.
+- 2026-02-17: Scanned the README for stale links and flagged anything worth revisiting.
