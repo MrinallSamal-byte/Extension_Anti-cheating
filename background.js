@@ -7,6 +7,14 @@ let examActive = false;
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'violation') {
     handleViolation(sender.tab.id, request.type, request.count);
+  } else if (request.action === 'examStarted') {
+    examActive = true;
+    examActiveTabId = sender.tab.id;
+    console.log('Exam started on tab:', examActiveTabId);
+  } else if (request.action === 'examEnded') {
+    examActive = false;
+    examActiveTabId = null;
+    console.log('Exam ended');
   }
   return true;
 });
@@ -94,18 +102,5 @@ function logEvent(eventType, data) {
     chrome.storage.local.set({ backgroundLogs: logs });
   });
 }
-
-// Listen for exam start/stop from content script
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === 'examStarted') {
-    examActive = true;
-    examActiveTabId = sender.tab.id;
-    console.log('Exam started on tab:', examActiveTabId);
-  } else if (request.action === 'examEnded') {
-    examActive = false;
-    examActiveTabId = null;
-    console.log('Exam ended');
-  }
-});
 
 console.log('Exam Lockdown Extension background script loaded');

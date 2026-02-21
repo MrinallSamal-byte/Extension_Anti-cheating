@@ -69,7 +69,12 @@ stopBtn.addEventListener('click', async () => {
   if (!confirmed) return;
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  
+
+  if (!tab) {
+    statusDiv.textContent = '❌ Error: Could not access current tab';
+    return;
+  }
+
   chrome.tabs.sendMessage(tab.id, {
     action: 'stopExam',
     reason: 'emergency_stop'

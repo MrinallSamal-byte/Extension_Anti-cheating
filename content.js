@@ -32,6 +32,9 @@ function startExamMode(durationSeconds) {
   // Log exam start
   logEvent('exam_started', { duration: durationSeconds });
 
+  // Notify background script so it can enforce tab/window monitoring
+  chrome.runtime.sendMessage({ action: 'examStarted' });
+
   // Enter fullscreen
   enterFullscreen();
 
@@ -58,6 +61,9 @@ function stopExamMode(reason) {
 function endExam(emergency = false) {
   examActive = false;
   examEndTime = null;
+
+  // Notify background script so it stops tab/window monitoring
+  chrome.runtime.sendMessage({ action: 'examEnded' });
 
   stopMonitoring();
   exitFullscreen();
@@ -435,10 +441,14 @@ function showNotification(title, message, type = 'info', duration = 3000) {
     animation: slideIn 0.3s ease-out;
   `;
   
-  notification.innerHTML = `
-    <div style="font-size: 18px; font-weight: bold; margin-bottom: 5px;">${title}</div>
-    <div style="font-size: 14px;">${message}</div>
-  `;
+  const titleEl = document.createElement('div');
+  titleEl.style.cssText = 'font-size: 18px; font-weight: bold; margin-bottom: 5px;';
+  titleEl.textContent = title;
+  const messageEl = document.createElement('div');
+  messageEl.style.cssText = 'font-size: 14px;';
+  messageEl.textContent = message;
+  notification.appendChild(titleEl);
+  notification.appendChild(messageEl);
   
   document.body.appendChild(notification);
   
