@@ -23,3 +23,4 @@
 - 2026-07-06: Quick check of the local environment; dependencies were already in place.
 - 2026-07-20: Read through the latest notes and trimmed anything already handled.
 - 2026-07-31: Quick planning pass: broke the next bit of work into smaller steps.
+- 2026-08-07: Short refamiliarisation pass after some time away from this project.
