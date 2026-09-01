@@ -25,3 +25,4 @@
 - 2026-07-31: Quick planning pass: broke the next bit of work into smaller steps.
 - 2026-08-07: Short refamiliarisation pass after some time away from this project.
 - 2026-08-28: Thought about simplifying a helper or two; nothing urgent, just noted it down.
+- 2026-09-01: Reviewed the recent layout tweaks and noted one spacing detail to revisit.
