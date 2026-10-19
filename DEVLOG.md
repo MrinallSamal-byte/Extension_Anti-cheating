@@ -26,3 +26,4 @@
 - 2026-08-07: Short refamiliarisation pass after some time away from this project.
 - 2026-08-28: Thought about simplifying a helper or two; nothing urgent, just noted it down.
 - 2026-09-01: Reviewed the recent layout tweaks and noted one spacing detail to revisit.
+- 2026-10-19: Noted a small improvement for the error messages and moved on.
